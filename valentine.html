@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Poori 💖</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #1a0000; 
+            background-image: 
+                linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.65)), 
+                url('https://images.unsplash.com/photo-1548588627-f9785d606a36?q=80&w=2000');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .floating-heart {
+            position: absolute;
+            bottom: -20px;
+            user-select: none;
+            pointer-events: none;
+            animation: floatUp 6s linear infinite;
+            z-index: 1;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.8; }
+            90% { opacity: 0.8; }
+            100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+        }
+
+        .name-wrapper {
+            position: relative;
+            display: inline-block;
+        }
+
+        .butterfly-near-text {
+            position: absolute;
+            font-size: 20px;
+            z-index: 20;
+            animation: flutterAround 3s ease-in-out infinite;
+            filter: drop-shadow(0 0 8px rgba(255, 105, 180, 0.6));
+        }
+
+        @keyframes flutterAround {
+            0%, 100% { transform: translate(0, 0) rotate(5deg) scaleX(1); }
+            50% { transform: translate(5px, -8px) rotate(-10deg) scaleX(0.7); }
+        }
+
+        .heart { position: absolute; user-select: none; z-index: 2; filter: blur(1px); }
+        .h1 { top: -20px; left: 5%; color: rgba(0, 0, 0, 0.3); font-size: 150px; }
+        .h2 { top: 15%; right: 10%; color: rgba(255, 255, 255, 0.1); font-size: 190px; }
+
+        .card {
+            background: rgba(255, 255, 255, 0.08); 
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            width: 85%;
+            max-width: 450px;
+            min-height: 480px;
+            padding: 40px;
+            border-radius: 40px;
+            box-shadow: 0 40px 100px rgba(0,0,0,0.8);
+            text-align: center;
+            z-index: 10;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            color: white;
+        }
+
+        .page { display: none; animation: moonFade 1.2s ease-in-out forwards; }
+        .page.active { display: block; }
+
+        @keyframes moonFade {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        h1 { font-size: 2.3rem; margin-bottom: 10px; }
+        .subtitle { font-size: 1rem; color: #f0f0f0; margin-bottom: 25px; }
+        .story-text { font-size: 1.2rem; line-height: 1.6; margin-bottom: 35px; }
+
+        button {
+            background: #b30000;
+            color: white;
+            border: none;
+            padding: 18px 50px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: 0.4s ease;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+        }
+
+        button:hover { background: white; color: #b30000; }
+        em { font-style: italic; display: block; margin-top: 10px; color: #ffb3b3; line-height: 1.6; font-size: 1.1rem; }
+    </style>
+</head>
+<body onclick="playMusic()"> 
+
+    <div class="heart h1">❤</div>
+    <div class="heart h2">❤</div>
+
+    <div class="card">
+        <div class="page active" id="p1">
+            <h1>Hey 
+                <span class="name-wrapper">Poori
+                    <span class="butterfly-near-text" style="top: -15px; right: -25px;">🦋</span>
+                </span> ❤️
+            </h1>
+            <p class="subtitle">Happy Valentine’s Day🌹</p>
+            <div class="story-text">
+                Every moment with you feels special. You’re my comfort, my best friend, my constant and the only person I love more than myself. Today was more special because it was the day which I have fallen more for you.
+            </div>
+            <button onclick="changePage(2)">Open Card</button>
+        </div>
+
+        <div class="page" id="p2">
+            <h1>My 
+                <span class="name-wrapper">Poori
+                    <span class="butterfly-near-text" style="bottom: 10px; right: -30px; animation-delay: 0.5s;">🦋</span>
+                </span> 💗
+            </h1>
+            <div class="story-text">
+                With you, love feels easy, safe, and beautiful. Thank you for being my forever person. I don't know how to express but you are my best feeling. I am not sure what that marriage gave them but that marriage was more special for me because I found you🦋
+            </div>
+            <button onclick="changePage(3)">Next →</button>
+        </div>
+
+        <div class="page" id="p3">
+            <h1>❤️</h1>
+            <div class="story-text">
+                <em>
+                     Nv titinapudu,aaha anapudu, nv kopadam, ninu bathimaldam entha bavuntai ante roju avali anpistadi. Ne voice vinte chalu una kopam antha poidi, full bottle apakunda tagite ela untado telidu kani anthakana ekuva kick vastadi.Ne photos nuv rojki okasari chuskuna na anni sarlu chusi undav emo. I promise, I will get mango milk shake any time for you 😂
+                    <br>
+                     Em chepalo telitle kani you are the best thing that ever happened to me, cringe eh kaani nekosame cheptuna kabati bavundi<br><br>
+                    "Okka chance isthava jeevithantham ikada 🫀 peti chuskuntanu"<br>
+                </em>
+            </div>
+            <button onclick="changePage(4)">One last thing ❤️</button>
+        </div>
+
+        <div class="page" id="p4">
+            <h1>
+                <span class="name-wrapper">Radhi
+                    <span class="butterfly-near-text" style="top: -20px; right: 0px;">🦋</span>
+                    <span class="butterfly-near-text" style="bottom: -10px; left: -20px; animation-delay: 1.2s;">🦋</span>
+                </span> 💕
+            </h1>
+            <div class="story-text">
+                Loving you is my favorite feeling. Being yours is my greatest blessing 🌹
+            </div>
+            <button onclick="changePage(1)">Read Again ↩</button>
+        </div>
+    </div>
+
+    <audio id="loveSong" loop>
+        <source src="Prabhas – Darling Movie BGM Ringtone Download - MobCup.Com.Co.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        let musicStarted = false;
+
+        function playMusic() {
+            if (!musicStarted) {
+                const audio = document.getElementById('loveSong');
+                audio.play().then(() => {
+                    musicStarted = true;
+                }).catch(e => console.log("Music play blocked..."));
+            }
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('floating-heart');
+            heart.innerHTML = '❤';
+            heart.style.left = Math.random() * 100 + 'vw';
+            const size = Math.random() * 20 + 10;
+            heart.style.fontSize = size + 'px';
+            heart.style.animationDuration = (Math.random() * 3 + 3) + 's'; 
+
+            const isWhite = Math.random() > 0.7; 
+            if (isWhite) {
+                heart.style.color = `rgba(255, 255, 255, ${Math.random() * 0.4 + 0.2})`;
+            } else {
+                const darkness = Math.floor(Math.random() * 50); 
+                heart.style.color = `rgb(${80 + darkness}, 0, 0)`; 
+            }
+            
+            document.body.appendChild(heart);
+            setTimeout(() => { heart.remove(); }, 6000);
+        }
+
+        setInterval(createHeart, 150);
+
+        function changePage(pageNum) {
+            playMusic(); 
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(p => p.classList.remove('active'));
+            document.getElementById('p' + pageNum).classList.add('active');
+        }
+    </script>
+</body>
+</html>
